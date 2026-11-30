@@ -1,0 +1,14 @@
+name: Without Checkout #example 5
+
+on: push
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display current directory
+        run: pwd
+      - name: List available files
+        run: ls -la
+      - name: Display README content
+        run: cat README.md
