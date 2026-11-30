@@ -1,0 +1,25 @@
+name: Example 6 - Environment Variables
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: Employee Management System
+  PORT: "5001"
+  APP_ENV: test
+
+jobs:
+  display-environment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display environment variables
+        run: |
+          echo "APP_NAME=$APP_NAME"
+          echo "PORT=$PORT"
+          echo "APP_ENV=$APP_ENV"
