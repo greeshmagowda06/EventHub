@@ -8,6 +8,7 @@ on:
 jobs:
   automatic:
     runs-on: ubuntu-latest
+    
     steps:
       - name: Display message
         run: echo "New changes recieved "

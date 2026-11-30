@@ -1,4 +1,4 @@
-name: Example 2 - Multiple Commands
+name: Multiple Commands #example 2
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
 jobs:
   system-info:
     runs-on: ubuntu-latest
+    
     steps:
       - name: Display message
         run: echo "Learning GitHub Actions"
