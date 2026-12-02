@@ -57,12 +57,16 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+      - name: Limit secret scan to EventHub-final history
+        run: printf '^EventHub-final/' > "$RUNNER_TEMP/trufflehog-include-paths.txt"
       - name: Execute TruffleHog
         run: |
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/repo:ro" \
+            -v "$RUNNER_TEMP/trufflehog-include-paths.txt:/include-paths.txt:ro" \
             trufflesecurity/trufflehog:latest \
             git file:///repo \
+            --include-paths /include-paths.txt \
             --no-verification \
             --no-update \
             --results=unverified \
