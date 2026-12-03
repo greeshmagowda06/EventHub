@@ -1,4 +1,4 @@
-name: EventHub Final - DevSecOps Security Pipeline
+name: MERN DevSecOps Security Pipeline
 
 on:
   push:
